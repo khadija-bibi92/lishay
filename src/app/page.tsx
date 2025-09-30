@@ -1,103 +1,88 @@
+"use client";
 import Image from "next/image";
+import Link from "next/link";
 
-export default function Home() {
+export default function MediConnect() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main className="bg-blue-50 text-gray-900">
+      {/* Navbar */}
+      <header className="bg-white shadow sticky top-0 z-50">
+        <nav className="container mx-auto flex justify-between items-center p-4">
+          <h1 className="text-2xl font-extrabold text-blue-700 italic">🏥 MediConnect</h1>
+          <ul className="flex gap-6 text-lg italic">
+            <li><Link href="#home" className="hover:text-blue-600">Home</Link></li>
+            <li><Link href="#about" className="hover:text-blue-600">About</Link></li>
+            <li><Link href="#services" className="hover:text-blue-600">Services</Link></li>
+            <li><Link href="#contact" className="hover:text-blue-600">Contact</Link></li>
+          </ul>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
+      {/* Hero Banner (1 banner) */}
+      <section id="home" className="relative h-[70vh] flex items-center justify-center text-center text-white">
+        <Image src="/a.jpg" alt="Hospital Banner" layout="fill" objectFit="cover" className="z-[-1]" />
+        <div className="bg-black/50 p-8 rounded-xl">
+          <h2 className="text-5xl font-extrabold italic mb-4">Your Health, Our Priority</h2>
+          <p className="text-lg italic mb-6 max-w-xl mx-auto">
+            Book online appointments and get trusted medical advice instantly.
+          </p>
+          <a href="#services" className="bg-white text-blue-700 px-6 py-3 rounded-full font-semibold hover:bg-gray-200 transition">
+            Book Appointment
           </a>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* About Section with 1 image */}
+      <section id="about" className="container mx-auto py-20 text-center">
+        <h2 className="text-3xl font-bold italic text-blue-700 mb-6">About Us</h2>
+        <div className="grid md:grid-cols-2 gap-8 items-center">
+          <Image src="/g.jpg" alt="Doctor Team" width={500} height={300} className="rounded-xl shadow-lg" />
+          <p className="text-lg italic text-gray-700 text-left">
+            MediConnect is a platform that connects patients with certified doctors.
+            We provide instant booking, online consultation, and health tips to make
+            healthcare accessible for everyone.
+          </p>
+        </div>
+      </section>
+
+      {/* Services Section with 1 image */}
+      <section id="services" className="container mx-auto py-20 text-center">
+        <h2 className="text-3xl font-bold italic text-blue-700 mb-12">Our Services</h2>
+        <div className="grid md:grid-cols-2 gap-8">
+          <div className="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition">
+            <Image src="/b.jpg" alt="Doctor Appointment" width={400} height={250} className="rounded-md mx-auto" />
+            <h3 className="text-xl font-semibold italic text-blue-700 mt-4">Online Appointments</h3>
+            <p className="text-gray-600 italic mt-2">
+              Book your doctor appointments online with ease and save time.
+            </p>
+          </div>
+          <div className="bg-white p-6 rounded-2xl shadow hover:shadow-xl transition">
+            <Image src="/c.jpg" alt="Health Tips" width={400} height={250} className="rounded-md mx-auto" />
+            <h3 className="text-xl font-semibold italic text-blue-700 mt-4">Health Tips</h3>
+            <p className="text-gray-600 italic mt-2">
+              Get daily medical advice, wellness tips, and preventive care guides.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Contact Section */}
+      <section id="contact" className="container mx-auto py-20 text-center">
+        <h2 className="text-3xl font-bold italic text-blue-700 mb-6">Contact Us</h2>
+        <form className="max-w-md mx-auto bg-white p-6 rounded-2xl shadow space-y-4">
+          <input type="text" placeholder="Your Name" className="w-full border p-2 rounded-md" />
+          <input type="email" placeholder="Your Email" className="w-full border p-2 rounded-md" />
+          <textarea placeholder="Your Message" className="w-full border p-2 rounded-md"></textarea>
+          <button className="bg-blue-700 text-white px-6 py-2 rounded-full hover:bg-blue-800 transition">
+            Send Message
+          </button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <footer className="bg-blue-700 py-6 text-center text-white">
+        <p className="italic">© 2025 MediConnect. Caring for your health.</p>
       </footer>
-    </div>
+    </main>
   );
 }
